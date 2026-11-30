@@ -37,7 +37,7 @@ test("constructor requires an api key", () => {
 
 test("createCut posts to /v1/cuts with Bearer auth and payload", async () => {
   const { c, calls } = clientWith(() => json({ id: "x", state: "queued" }, 202));
-  const out = await c.createCut({ url: "https://youtu.be/abc", start: "0:00", end: "0:10" });
+  const out = await c.createCut({ url: "https://youtu.be/abc", start: "0:10.125", end: "0:10.950" });
   assert.equal(out.state, "queued");
   assert.equal(calls[0].url, "http://localhost:8000/v1/cuts");
   assert.equal(calls[0].init.method, "POST");
@@ -46,14 +46,16 @@ test("createCut posts to /v1/cuts with Bearer auth and payload", async () => {
   assert.equal(body.url, "https://youtu.be/abc");
   assert.equal(body.resolution, "1080p"); // default
   assert.equal(body.mode, "video"); // default
-  assert.equal(body.start, "0:00");
+  assert.equal(body.start, "0:10.125");
+  assert.equal(body.end, "0:10.950");
 });
 
 test("createCut with clips omits start/end and sends the array", async () => {
   const { c, calls } = clientWith(() => json({ id: "x" }, 202));
-  await c.createCut({ url: "u", clips: [{ start: "0:00", end: "0:05" }], stitch: true });
+  const clips = [{ start: "0:00.900", end: "0:01.025" }];
+  await c.createCut({ url: "u", clips, stitch: true });
   const body = JSON.parse(calls[0].init.body);
-  assert.deepEqual(body.clips, [{ start: "0:00", end: "0:05" }]);
+  assert.deepEqual(body.clips, clips);
   assert.equal(body.stitch, true);
   assert.ok(!("start" in body));
 });

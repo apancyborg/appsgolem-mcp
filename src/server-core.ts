@@ -60,9 +60,11 @@ export const VERSION: string = (() => {
 })();
 export const server = new McpServer({ name: "appsgolem", version: VERSION });
 
+const timestampFormat =
+  'Use "SS", "MM:SS" or "HH:MM:SS" (≤300h), with up to 3 fractional digits, e.g. "00:02:28.900".';
 const clipSchema = z.object({
-  start: z.string().nullish(),
-  end: z.string().nullish(),
+  start: z.string().nullish().describe(`Clip start. ${timestampFormat}`),
+  end: z.string().nullish().describe(`Clip end. ${timestampFormat}`),
 });
 
 server.registerTool(
@@ -84,11 +86,11 @@ server.registerTool(
       start: z
         .string()
         .nullish()
-        .describe('Clip start as "SS"/"MM:SS"/"HH:MM:SS" (≤300h). Omit when passing clips.'),
+        .describe(`Clip start. ${timestampFormat} Omit when passing clips.`),
       end: z
         .string()
         .nullish()
-        .describe('Clip end as "SS"/"MM:SS"/"HH:MM:SS" (≤300h). Omit when passing clips.'),
+        .describe(`Clip end. ${timestampFormat} Omit when passing clips.`),
       resolution: z
         .string()
         .default("1080p")

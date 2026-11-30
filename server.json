@@ -3,7 +3,7 @@
   "name": "io.github.apancyborg/appsgolem-mcp",
   "title": "AppsGolem YouTube Cutter",
   "description": "Cut clips from YouTube videos in any format and get a direct download URL.",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "websiteUrl": "https://appsgolem.com/agents",
   "repository": {
     "url": "https://github.com/apancyborg/appsgolem-mcp",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "appsgolem-mcp",
-      "version": "0.1.2",
+      "version": "1.0.0",
       "transport": {
         "type": "stdio"
       },

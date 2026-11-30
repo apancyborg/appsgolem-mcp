@@ -50,6 +50,10 @@ test("advertises exactly its three tools + serverInfo over the protocol", async 
       tools.map((t) => t.name).sort(),
       ["cut_youtube_video", "get_account_balance", "get_cut_status"],
     );
+    const cutter = tools.find((tool) => tool.name === "cut_youtube_video");
+    const { properties } = cutter.inputSchema;
+    assert.match(properties.start.description, /00:02:28\.900/);
+    assert.match(properties.end.description, /00:02:28\.900/);
     const info = client.getServerVersion();
     assert.equal(info?.name, "appsgolem");
     assert.equal(info?.version, VERSION);

@@ -89,7 +89,7 @@ immediately with the current job (its state is normally `queued` after dispatch)
 | Name              | Type      | Default  | Notes |
 | ----------------- | --------- | -------- | ----- |
 | `url`             | string    | —        | **Required.** YouTube watch / share / `youtu.be` URL. Playlists are rejected. |
-| `start`           | string    | —        | Clip start: `"SS"`, `"MM:SS"`, or `"HH:MM:SS"` (≤ 300 h). Omit when using `clips`. |
+| `start`           | string    | —        | Clip start in `"SS"`, `"MM:SS"`, or `"HH:MM:SS"` (≤ 300 h), with up to three fractional digits, e.g. `"00:02:28.900"`. Omit when using `clips`. |
 | `end`             | string    | —        | Clip end, same formats (≤ 300 h). Omit when using `clips`. |
 | `resolution`      | string    | `1080p`  | `144p` · `240p` · `360p` · `480p` · `720p` · `1080p` · `1440p` · `2160p` (4K; total cut ≤ 60 min). |
 | `mode`            | string    | `video`  | `video` · `audio_only` · `both` · `nosound` · `short` · `gif` · `frames` (see **Modes** below). |

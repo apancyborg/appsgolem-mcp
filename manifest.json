@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "appsgolem-mcp",
   "display_name": "AppsGolem",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "Cut clips from any YouTube video via the AppsGolem API — pick the format and quality, get a direct download URL, and let an AI agent do the editing.",
   "author": {
     "name": "AppsGolem",
