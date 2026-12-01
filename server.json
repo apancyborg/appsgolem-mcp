@@ -4,7 +4,7 @@
   "title": "AppsGolem YouTube Cutter",
   "description": "Cut clips from YouTube videos in any format and get a direct download URL.",
   "version": "1.0.0",
-  "websiteUrl": "https://appsgolem.com/agents",
+  "websiteUrl": "https://appsgolem.com/en/agents/",
   "repository": {
     "url": "https://github.com/apancyborg/appsgolem-mcp",
     "source": "github"
@@ -21,7 +21,7 @@
       "environmentVariables": [
         {
           "name": "APPSGOLEM_API_KEY",
-          "description": "Your AppsGolem API key (ag_live_…). Create one at https://appsgolem.com/agents.",
+          "description": "Your AppsGolem API key (ag_live_…). Create one at https://appsgolem.com/en/agents/.",
           "isRequired": true,
           "isSecret": true
         },
