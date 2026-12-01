@@ -10,7 +10,7 @@ client (`src/client.ts`); `src/server.ts` is the thin MCP tool layer over it.
 
 > **Get your API key → [appsgolem.com/agents](https://appsgolem.com/agents)** — sign up, add prepaid
 > credits, and generate a key (`ag_live_…`). That page also has copy-paste
-> setup for Claude Code, Codex, Cursor, and any MCP client, plus a prompt
+> setup for Claude Code, Codex, Cursor, VS Code, and any MCP client, plus a prompt
 > cookbook.
 
 ## Requirements
@@ -25,7 +25,13 @@ client (`src/client.ts`); `src/server.ts` is the thin MCP tool layer over it.
 
 `npx` fetches and runs the server on demand — nothing to install globally.
 
-**Claude Desktop / Cursor** — add to the client's MCP config (e.g.
+**[Download for Claude Desktop](https://appsgolem.com/en/agents/#claude-desktop-install)** · **[Install in Cursor][cursor-install]** · **[Install in VS Code][vscode-install]**
+
+Open the downloaded `.mcpb` bundle in Claude Desktop and enter your AppsGolem
+API key. In Cursor or VS Code, open the editor's MCP configuration after
+installing and replace `YOUR_APPSGOLEM_API_KEY` with your own key.
+
+**Manual setup (Claude Desktop or Cursor)** — add to the client's MCP config (e.g.
 `claude_desktop_config.json`):
 
 ```json
@@ -50,6 +56,12 @@ The server speaks MCP over **stdio** (the transport those clients use). A
 missing `APPSGOLEM_API_KEY` is not fatal at startup — the server still starts
 and advertises its tools; each call then returns a clear `config_error` telling
 you to set the key.
+
+Try this millisecond cut:
+
+> Cut 00:00:30.250 to 00:00:33.750 from youtu.be/YE7VzlLtp-4 as an MP4.
+
+See the [3.5-second example clip](https://appsgolem.com/en/agents/#millisecond-demo).
 
 ## Configuration
 
@@ -266,3 +278,6 @@ npm start          # run the stdio server locally (key needed for calls, not sta
 
 `npm publish` (from this directory) makes `npx appsgolem-mcp` work for everyone.
 The `prepare` script builds `dist/` automatically on install/publish.
+
+[cursor-install]: https://cursor.com/install-mcp?name=appsgolem&config=eyJjb21tYW5kIjogIm5weCIsICJhcmdzIjogWyIteSIsICJhcHBzZ29sZW0tbWNwIl0sICJlbnYiOiB7IkFQUFNHT0xFTV9BUElfS0VZIjogIllPVVJfQVBQU0dPTEVNX0FQSV9LRVkifX0%3D
+[vscode-install]: https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2520%2522appsgolem%2522%252C%2520%2522type%2522%253A%2520%2522stdio%2522%252C%2520%2522command%2522%253A%2520%2522npx%2522%252C%2520%2522args%2522%253A%2520%255B%2522-y%2522%252C%2520%2522appsgolem-mcp%2522%255D%252C%2520%2522env%2522%253A%2520%257B%2522APPSGOLEM_API_KEY%2522%253A%2520%2522YOUR_APPSGOLEM_API_KEY%2522%257D%257D

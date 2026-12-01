@@ -6,7 +6,7 @@
   "description": "Cut clips from any YouTube video via the AppsGolem API — pick the format and quality, get a direct download URL, and let an AI agent do the editing.",
   "author": {
     "name": "AppsGolem",
-    "url": "https://appsgolem.com"
+    "url": "https://github.com/apancyborg"
   },
   "homepage": "https://appsgolem.com/agents/",
   "documentation": "https://github.com/apancyborg/appsgolem-mcp#readme",
