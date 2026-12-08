@@ -3,7 +3,7 @@
   "name": "io.github.apancyborg/appsgolem-mcp",
   "title": "AppsGolem YouTube Cutter",
   "description": "Cut clips from YouTube videos in any format and get a direct download URL.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://appsgolem.com/en/agents/",
   "repository": {
     "url": "https://github.com/apancyborg/appsgolem-mcp",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "appsgolem-mcp",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "transport": {
         "type": "stdio"
       },
@@ -30,6 +30,20 @@
           "description": "Override the API base URL (default https://appsgolem.com) for self-host or dev.",
           "isRequired": false,
           "isSecret": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://appsgolem.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer ag_live_… — your AppsGolem API key. Omit it to get only prepare_youtube_clip (a no-auth link to the cutter with the video and times pre-filled).",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }

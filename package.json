@@ -1,6 +1,6 @@
 {
   "name": "appsgolem-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mcpName": "io.github.apancyborg/appsgolem-mcp",
   "description": "MCP server for the AppsGolem YouTube cutter API — cut clips programmatically, or let an AI agent do it. TypeScript/Node port of the Python appsgolem-mcp.",
   "keywords": [
@@ -22,7 +22,8 @@
   "author": "Rapid Ventures OÜ",
   "type": "module",
   "bin": {
-    "appsgolem-mcp": "dist/server.js"
+    "appsgolem-mcp": "dist/server.js",
+    "appsgolem-mcp-http": "dist/http.js"
   },
   "files": [
     "dist",
@@ -39,7 +40,8 @@
     "build": "tsc",
     "prepare": "npm run build",
     "start": "node dist/server.js",
-    "test": "npm run build && node --test"
+    "test": "npm run build && node --test",
+    "start:http": "node dist/http.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.30.0",

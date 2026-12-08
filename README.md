@@ -21,6 +21,41 @@ client (`src/client.ts`); `src/server.ts` is the thin MCP tool layer over it.
   your dashboard). Credits are prepaid; buy a pack or a subscription, no
   auto-renewal required.
 
+## Remote server (nothing to run)
+
+AppsGolem hosts this server at **`https://appsgolem.com/mcp`** (Streamable HTTP).
+Send your key as `Authorization: Bearer ag_live_…` to get the three tools below.
+
+```bash
+# Claude Code
+claude mcp add --transport http appsgolem https://appsgolem.com/mcp \
+  --header "Authorization: Bearer ag_live_…"
+```
+
+```toml
+# Codex CLI — ~/.codex/config.toml (reads the key from your environment)
+[mcp_servers.appsgolem]
+url = "https://appsgolem.com/mcp"
+bearer_token_env_var = "APPSGOLEM_API_KEY"
+```
+
+```json
+// Cursor — mcp.json
+{ "mcpServers": { "appsgolem": {
+  "url": "https://appsgolem.com/mcp",
+  "headers": { "Authorization": "Bearer ag_live_…" } } } }
+```
+
+**Without a key** (e.g. ChatGPT, whose custom MCP servers support only OAuth or no
+authentication) the endpoint exposes one tool, `prepare_youtube_clip`: it returns a
+link that opens the AppsGolem cutter with the video and start/end times pre-filled,
+and the user finishes the download on the website. In ChatGPT: **Plugins → + → Add
+custom MCP server**, URL `https://appsgolem.com/mcp`, authentication **No
+authentication**.
+
+Self-host the same endpoint with `npx -y -p appsgolem-mcp appsgolem-mcp-http`
+(`PORT`, `HOST`, `APPSGOLEM_API_BASE` env vars).
+
 ## Install / connect (no manual install)
 
 `npx` fetches and runs the server on demand — nothing to install globally.
