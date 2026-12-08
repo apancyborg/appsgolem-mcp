@@ -10,8 +10,12 @@
  * Clients send their own key as `Authorization: Bearer ag_live_…`; no key means
  * the no-auth link tool only (see hosted.ts).
  */
+import { webcrypto } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { pathToFileURL } from "node:url";
+
+// Node 18 has no global Web Crypto, which the SDK's HTTP transport uses (engines: >=18).
+if (!globalThis.crypto) (globalThis as { crypto?: unknown }).crypto = webcrypto;
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { buildServer } from "./hosted.js";
 
